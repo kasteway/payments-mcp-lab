@@ -1,5 +1,7 @@
 # Payments Operations MCP Lab
 
+[![Offline checks](https://github.com/kasteway/payments-mcp-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/kasteway/payments-mcp-lab/actions/workflows/checks.yml)
+
 **Learn MCP by running a real client and server against public financial-services data.** This project is a small, original companion to [Tech With Tim's MCP Servers Explained & Built](https://www.youtube.com/watch?v=He8tUwLzLnU). It uses a real six-month slice of the [CFPB Consumer Complaint Database](https://www.consumerfinance.gov/data-research/consumer-complaints/) to answer an operational question: **Which money-transfer complaint issues deserve an analyst's review?**
 
 > Start with the [step-by-step study guide](STUDY_GUIDE.md). The [mobile-friendly study page](https://kasteway.github.io/payments-mcp-lab/) is the same lesson in a faster reading format.
@@ -9,6 +11,8 @@
 Requires Python 3.11+ and the official MCP Python SDK v2. The tested version was 2.3.0.
 
 ```bash
+git clone https://github.com/kasteway/payments-mcp-lab.git
+cd payments-mcp-lab
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -41,6 +45,10 @@ The current demo is **local and read-only**. It does not access American Express
 It shows that I can define a financial-services operations question, prepare public data, implement bounded analytics, expose the results through a standardized AI tool interface, and explain the client/server trust boundary. A production version would add permissioned internal data, transaction denominators, authentication, monitoring, and governance before any operational decision.
 
 **Data provenance:** The aggregate CSV is derived from [SignalDesk AI's documented 7,953-row public snapshot](https://github.com/kasteway/signaldesk-ai/blob/main/data/provenance.json). See [`data/provenance.json`](data/provenance.json) for filters and the source hash. The dataset is not a statistical sample; raw complaint volume needs context, as the [CFPB cautions](https://www.consumerfinance.gov/data-research/consumer-complaints/).
+
+## Automated checks
+
+GitHub Actions runs the existing offline tests on every push and pull request, using Python 3.11 and 3.13. These checks require no API keys and make no paid model calls. They validate the underlying payment metrics and invalid-input handling; they do not exercise the optional SDK installation or MCP client/server connection.
 
 ## References
 
